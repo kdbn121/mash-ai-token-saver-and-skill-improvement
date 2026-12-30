@@ -1,0 +1,28 @@
+{
+ "title": "Fewer tokens. *Better skills.*",
+ "huge": true,
+ "sub": "MASH AI Token Saver and Skill Improvement, for Claude, MiniMax, Codex, Gemini and Cursor",
+ "signs": [
+  {
+   "title": "Shrink",
+   "lines": [
+    "Noise goes, errors stay"
+   ],
+   "color": "orange"
+  },
+  {
+   "title": "Remember",
+   "lines": [
+    "The next chat knows"
+   ],
+   "color": "gold"
+  },
+  {
+   "title": "Learn",
+   "lines": [
+    "You decide, undo any time"
+   ],
+   "color": "aqua"
+  }
+ ]
+}

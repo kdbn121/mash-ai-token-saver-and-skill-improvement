@@ -1,0 +1,82 @@
+{
+ "title": "MASH AI|Token Saver",
+ "colors": [
+  "#0a5cff",
+  "#05ffbd"
+ ],
+ "cool": true,
+ "scenes": [
+  {
+   "seconds": 4.6,
+   "world": "structure",
+   "big": "Fewer tokens.\nBetter skills.",
+   "style": [
+    "crystal",
+    "crystal"
+   ],
+   "color": [
+    null,
+    "fire"
+   ]
+  },
+  {
+   "seconds": 7.4,
+   "world": "ribs",
+   "screen": "save",
+   "text": "Noise goes. *Errors stay.*",
+   "accent": "orange"
+  },
+  {
+   "seconds": 5.6,
+   "world": "ribs",
+   "screen": "start",
+   "text": "The next chat *knows*.",
+   "accent": "gold"
+  },
+  {
+   "seconds": 11,
+   "world": "ribs",
+   "screen": "learn",
+   "text": "It learns. *You decide.*",
+   "accent": "aqua"
+  },
+  {
+   "seconds": 6,
+   "world": "metal",
+   "cards": [
+    [
+     "Claude",
+     "Plugin or skill."
+    ],
+    [
+     "MiniMax",
+     "Skill, plugin, MCP."
+    ],
+    [
+     "And more",
+     "Codex, Gemini, Cursor."
+    ]
+   ],
+   "cardColor": [
+    "orange",
+    "aqua",
+    "gold"
+   ]
+  },
+  {
+   "seconds": 5.4,
+   "world": "metal",
+   "big": "MASH AI\nToken Saver",
+   "style": [
+    "steel",
+    "crystal"
+   ],
+   "color": [
+    null,
+    "orange"
+   ],
+   "text": "MASHWOOD CREATIONS",
+   "small": true
+  }
+ ]
+}

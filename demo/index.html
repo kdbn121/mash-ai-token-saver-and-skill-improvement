@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>MASH AI Token Saver</title>
+<style>
+*{box-sizing:border-box;margin:0}
+body{height:100vh;background:#04122b;color:#e8f7ff;font:16px/1.45 "Segoe UI",Inter,system-ui,sans-serif;display:flex;flex-direction:column;overflow:hidden}
+nav{display:flex;gap:8px;align-items:center;padding:14px 22px;background:#071c40;border-bottom:1px solid #16407e}
+nav b{margin-right:auto;font-size:18px}
+button{font:600 17px/1 "Segoe UI",Inter,system-ui,sans-serif;color:#e8f7ff;background:#0f3570;border:1px solid #2c64b4;border-radius:10px;padding:12px 18px;cursor:pointer}
+nav button{padding:10px 16px;font-size:15px}
+button:hover{background:#17498f}
+button.on{background:#e8f7ff;color:#04122b;border-color:#e8f7ff}
+button.go{background:#17e0ac;border-color:#17e0ac;color:#02241b}
+button:disabled{opacity:.35}
+main{flex:1;display:none;gap:18px;padding:18px 22px;min-height:0}
+main.on{display:flex}
+section{flex:1;display:flex;flex-direction:column;min-width:0;min-height:0}
+h2{font-size:17px;font-weight:600;display:flex;justify-content:space-between;align-items:baseline;margin-bottom:8px;min-height:44px}
+h2 span{font-size:30px;font-weight:700;font-variant-numeric:tabular-nums}
+pre{flex:1;overflow:hidden;background:#020a1b;border:1px solid #16407e;border-radius:12px;padding:14px;font:15px/1.5 Consolas,"DejaVu Sans Mono",monospace;white-space:pre-wrap;overflow-wrap:anywhere}
+pre.tight{font-size:12px;line-height:1.35;color:#8fb0d6;white-space:pre}
+.row{display:flex;gap:10px;margin-bottom:14px}
+i{font-style:normal}.bad{color:#ffc04a;font-weight:700}.plus{color:#3df5b4}.minus{color:#ff9d6b}.dim{color:#7f9cc2}.ok{color:#3df5b4;font-weight:700}
+#learn pre{font-size:18px}
+#small-n{color:#3df5b4}
+</style></head><body>
+<nav><b>MASH AI Token Saver</b><button data-tab="save" class="on">Save</button><button data-tab="start">Next chat</button><button data-tab="learn">Learn</button></nav>
+<main id="save" class="on">
+ <section><h2>600 tests, everything they print <span id="raw-n">0</span></h2><pre class="tight" id="raw"></pre></section>
+ <section><h2>What the AI reads <span id="small-n"></span></h2><pre id="small"></pre><div class="row" style="margin:14px 0 0"><button class="go" id="shrink">Shrink it</button></div></section>
+</main>
+<main id="start"><section><div class="row"><button class="go" id="brief">Where did we stop?</button></div><pre id="brief-out" style="font-size:19px"></pre></section></main>
+<main id="learn"><section style="flex:1.1"><div class="row"><button id="l1">It went wrong</button><button id="l2">Again</button><button class="go" id="diff">Improve the skill</button></div><pre id="learn-out"></pre></section>
+ <section style="flex:.9"><div class="row"><button class="go" id="apply" disabled>Yes, change it</button><button id="undo" disabled>Undo</button></div><pre id="skill">The skill is untouched.</pre></section></main>
+<script>
+const $=q=>document.querySelector(q),post=s=>fetch('/do/'+s,{method:'POST'}).then(r=>r.json())
+const esc=t=>t.replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]))
+const paint=t=>esc(t).split('\n').map(l=>/✗|Error|failed/.test(l)?`<i class=bad>${l}</i>`:/^\[/.test(l)?`<i class=dim>${l}</i>`:l).join('\n')
+const num=(el,to,from=0)=>{const a=performance.now();(function f(n){const k=Math.min(1,(n-a)/700);el.textContent=Math.round(from+(to-from)*(1-(1-k)**3)).toLocaleString('en');if(k<1)requestAnimationFrame(f)})(a)}
+let big=0
+post('raw').then(r=>{big=r.tokens;$('#raw').innerHTML=paint(r.text);num($('#raw-n'),big);const p=$('#raw');let y=0;setInterval(()=>{y=(y+3)%(p.scrollHeight-500);p.scrollTop=y},33)})
+$('#shrink').onclick=async()=>{const r=await post('small');$('#small').innerHTML=paint(r.text);num($('#small-n'),r.tokens,big)}
+$('#brief').onclick=async()=>{const r=await post('brief');$('#brief-out').innerHTML=esc(r.text).split('\n').map(l=>l.startsWith('NOW')?`<i class=ok>${l}</i>`:l.startsWith('Notes')?`<i class=dim>${l}</i>`:l).join('\n')}
+const lesson=t=>esc(t).replace(/\[(wait[^\]]*)\]/,'<i class=bad>[$1]</i>').replace('[ready]','<i class=ok>[ready]</i>')
+$('#l1').onclick=async()=>$('#learn-out').innerHTML=lesson((await post('lesson1')).text)
+$('#l2').onclick=async()=>$('#learn-out').innerHTML+='\n\n'+lesson((await post('lesson2')).text)
+$('#diff').onclick=async()=>{const r=await post('diff');$('#learn-out').innerHTML=esc(r.text).split('\n').map(l=>/^\+(?!\+\+)/.test(l)?`<i class=plus>${l}</i>`:/^-(?!--)/.test(l)?`<i class=minus>${l}</i>`:/^(@@|---|\+\+\+|\[)/.test(l)?`<i class=dim>${l}</i>`:l).join('\n');$('#apply').disabled=false}
+$('#apply').onclick=async()=>{$('#skill').innerHTML=esc((await post('apply')).text)+'\n\n<i class=ok>Changed. A backup is kept.</i>';$('#undo').disabled=false;$('#apply').disabled=true}
+$('#undo').onclick=async()=>{$('#skill').innerHTML=esc((await post('undo')).text)+'\n\n<i class=ok>As it was before.</i>';$('#undo').disabled=true}
+document.querySelectorAll('[data-tab]').forEach(b=>b.onclick=()=>{document.querySelectorAll('[data-tab]').forEach(x=>x.classList.toggle('on',x==b));document.querySelectorAll('main').forEach(m=>m.classList.toggle('on',m.id==b.dataset.tab))})
+if(location.hash)$(`[data-tab="${location.hash.slice(1)}"]`).click()
+</script></body></html>

@@ -1,0 +1,52 @@
+{
+ "title": "What it *does*",
+ "sub": "One skill, six jobs. Python only, nothing leaves the computer.",
+ "rows": [
+  [
+   {
+    "title": "Shrink",
+    "lines": [
+     "Long output becomes short. Every kind of error stays."
+    ],
+    "color": "orange"
+   },
+   {
+    "title": "Map",
+    "lines": [
+     "Big files: names and line numbers first."
+    ],
+    "color": "aqua"
+   },
+   {
+    "title": "Remember",
+    "lines": [
+     "Plan and notes go from chat to chat."
+    ],
+    "color": "gold"
+   }
+  ],
+  [
+   {
+    "title": "Choose",
+    "lines": [
+     "The cheapest model that can do the step."
+    ],
+    "color": "green"
+   },
+   {
+    "title": "Learn",
+    "lines": [
+     "Mistakes become better skills, after your yes."
+    ],
+    "color": "blue"
+   },
+   {
+    "title": "Look",
+    "lines": [
+     "Tips for a project, and what your skills cost."
+    ],
+    "color": "orange"
+   }
+  ]
+ ]
+}

@@ -1,0 +1,29 @@
+{
+  "description": "Short start of a chat, small shell output. Off with MASH_SAVER=off.",
+  "hooks": {
+    "SessionStart": [
+      {
+        "matcher": "startup|clear|compact",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python3 \"${CLAUDE_PLUGIN_ROOT}/skills/mash-ai-token-saver-and-skill-improvement/scripts/saver.py\" hook start || python \"${CLAUDE_PLUGIN_ROOT}/skills/mash-ai-token-saver-and-skill-improvement/scripts/saver.py\" hook start",
+            "timeout": 10
+          }
+        ]
+      }
+    ],
+    "PostToolUse": [
+      {
+        "matcher": "Bash|PowerShell",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python3 \"${CLAUDE_PLUGIN_ROOT}/skills/mash-ai-token-saver-and-skill-improvement/scripts/saver.py\" hook after || python \"${CLAUDE_PLUGIN_ROOT}/skills/mash-ai-token-saver-and-skill-improvement/scripts/saver.py\" hook after",
+            "timeout": 15
+          }
+        ]
+      }
+    ]
+  }
+}

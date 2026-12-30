@@ -1,0 +1,27 @@
+{
+ "title": "Nothing is *lost*",
+ "flow": true,
+ "signs": [
+  {
+   "title": "Full text",
+   "lines": [
+    "Kept on your computer for 7 days, with a key."
+   ],
+   "color": "aqua"
+  },
+  {
+   "title": "Short text",
+   "lines": [
+    "Errors, totals, one example of each kind."
+   ],
+   "color": "orange"
+  },
+  {
+   "title": "Look back",
+   "lines": [
+    "get KEY shows any hidden line."
+   ],
+   "color": "green"
+  }
+ ]
+}

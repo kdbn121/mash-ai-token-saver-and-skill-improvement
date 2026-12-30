@@ -1,0 +1,40 @@
+{
+ "title": "Works in *your agent*",
+ "signs": [
+  {
+   "title": "Claude",
+   "lines": [
+    "Plugin with hooks, or just the skill."
+   ],
+   "color": "orange"
+  },
+  {
+   "title": "MiniMax",
+   "lines": [
+    "Skill, plugin and MCP tools."
+   ],
+   "color": "aqua"
+  },
+  {
+   "title": "Codex",
+   "lines": [
+    "Skill or plugin."
+   ],
+   "color": "green"
+  },
+  {
+   "title": "Gemini",
+   "lines": [
+    "Extension or skill."
+   ],
+   "color": "blue"
+  },
+  {
+   "title": "Cursor and others",
+   "lines": [
+    "Copy the folder."
+   ],
+   "color": "gold"
+  }
+ ]
+}

@@ -1,0 +1,19 @@
+{
+  "name": "mash-ai-token-saver-and-skill-improvement",
+  "version": "1.0.0",
+  "description": "Use fewer AI tokens and make skills better from real work: small tool output with every error kept, file maps, plan and notes between chats, lessons with proof, safe skill changes with undo.",
+  "author": {
+    "name": "MASHWOOD CREATIONS"
+  },
+  "license": "MIT",
+  "keywords": [
+    "tokens",
+    "cost",
+    "context",
+    "memory",
+    "skills",
+    "productivity"
+  ],
+  "homepage": "https://github.com/kdbn121/mash-ai-token-saver-and-skill-improvement",
+  "repository": "https://github.com/kdbn121/mash-ai-token-saver-and-skill-improvement"
+}

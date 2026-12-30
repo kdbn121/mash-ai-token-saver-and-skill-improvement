@@ -1,0 +1,41 @@
+{
+ "title": "From a mistake to a *better skill*",
+ "flow": true,
+ "signs": [
+  {
+   "title": "Notice",
+   "lines": [
+    "What happened, what should happen."
+   ],
+   "color": "orange"
+  },
+  {
+   "title": "Proof",
+   "lines": [
+    "Seen twice, or you said it."
+   ],
+   "color": "gold"
+  },
+  {
+   "title": "Copy",
+   "lines": [
+    "The change is made in a copy."
+   ],
+   "color": "aqua"
+  },
+  {
+   "title": "Your yes",
+   "lines": [
+    "You see the difference first."
+   ],
+   "color": "green"
+  },
+  {
+   "title": "Undo",
+   "lines": [
+    "One command, any time."
+   ],
+   "color": "blue"
+  }
+ ]
+}

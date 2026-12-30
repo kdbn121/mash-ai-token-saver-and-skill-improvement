@@ -1,0 +1,65 @@
+{
+ "save": [
+  {
+   "wait": 1.6
+  },
+  {
+   "click": "#shrink"
+  },
+  {
+   "wait": 2.6
+  },
+  {
+   "move": "#small"
+  },
+  {
+   "wait": 1.2
+  }
+ ],
+ "start": [
+  {
+   "wait": 0.4
+  },
+  {
+   "click": "#brief"
+  },
+  {
+   "wait": 1.2
+  },
+  {
+   "move": "#brief-out"
+  },
+  {
+   "wait": 2
+  }
+ ],
+ "learn": [
+  {
+   "wait": 0.3
+  },
+  {
+   "click": "#l1"
+  },
+  {
+   "wait": 1.0
+  },
+  {
+   "click": "#l2"
+  },
+  {
+   "wait": 1.4
+  },
+  {
+   "click": "#diff"
+  },
+  {
+   "wait": 1.8
+  },
+  {
+   "click": "#apply"
+  },
+  {
+   "wait": 1.8
+  }
+ ]
+}

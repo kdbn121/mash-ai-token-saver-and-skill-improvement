@@ -1,0 +1,18 @@
+{
+  "author": "MASHWOOD CREATIONS",
+  "capabilities": ["output-shrinking", "file-map", "project-plan", "notes-between-chats", "model-choice", "skill-lessons", "safe-skill-changes", "setup-tips", "mcp-server"],
+  "category": "productivity",
+  "created_at": "2026-12-30",
+  "description": "Use fewer AI tokens and make skills better from real work. Shrinks tool output and keeps every error, maps big files, keeps plan and notes between chats, learns from mistakes with proof, a yes and an undo",
+  "entry": "SKILL.md",
+  "id": 0,
+  "license": "MIT",
+  "name": "mash-ai-token-saver-and-skill-improvement",
+  "platform": "minimax",
+  "references": ["references/improving-skills.md", "references/other-agents.md"],
+  "scripts": ["scripts/saver.py"],
+  "tags": ["tokens", "cost", "context", "memory", "skills", "plan", "logs", "bangla", "mash"],
+  "updated_at": 1798588800000,
+  "validation_status": "ready",
+  "version": "1.0.0"
+}

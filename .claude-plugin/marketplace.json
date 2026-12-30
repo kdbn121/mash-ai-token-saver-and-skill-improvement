@@ -1,0 +1,22 @@
+{
+  "name": "mash-ai-token-saver-and-skill-improvement",
+  "owner": {
+    "name": "MASHWOOD CREATIONS"
+  },
+  "metadata": {
+    "description": "Use fewer AI tokens and make skills better from real work: small tool output with every error kept, file maps, plan and notes between chats, lessons with proof, safe skill changes with undo."
+  },
+  "plugins": [
+    {
+      "name": "mash-ai-token-saver-and-skill-improvement",
+      "source": "./",
+      "description": "Use fewer AI tokens and make skills better from real work: small tool output with every error kept, file maps, plan and notes between chats, lessons with proof, safe skill changes with undo.",
+      "version": "1.0.0",
+      "author": {
+        "name": "MASHWOOD CREATIONS"
+      },
+      "license": "MIT",
+      "category": "productivity"
+    }
+  ]
+}

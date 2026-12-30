@@ -1,0 +1,46 @@
+{
+ "title": "Measured, *not promised*",
+ "sub": "Generated samples, counted with a real tokenizer. Run tests/bench.py yourself.",
+ "signs": [
+  {
+   "title": "Test run",
+   "lines": [
+    "12,037 tokens to 257"
+   ],
+   "color": "orange",
+   "number": "98%"
+  },
+  {
+   "title": "Server log",
+   "lines": [
+    "53,022 tokens to 979"
+   ],
+   "color": "gold",
+   "number": "98%"
+  },
+  {
+   "title": "API answer",
+   "lines": [
+    "35,978 tokens to 1,437"
+   ],
+   "color": "aqua",
+   "number": "96%"
+  },
+  {
+   "title": "Code search",
+   "lines": [
+    "15,405 tokens to 1,972"
+   ],
+   "color": "green",
+   "number": "87%"
+  },
+  {
+   "title": "Source code",
+   "lines": [
+    "Never cut, on purpose"
+   ],
+   "color": "blue",
+   "number": "0%"
+  }
+ ]
+}

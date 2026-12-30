@@ -1,0 +1,14 @@
+{
+  "schemaVersion": 1,
+  "mcpServers": {
+    "mash-ai-token-saver": {
+      "type": "stdio",
+      "command": "python3",
+      "args": [
+        "skills/mash-ai-token-saver-and-skill-improvement/scripts/saver.py",
+        "mcp"
+      ],
+      "timeout": 30000
+    }
+  }
+}
