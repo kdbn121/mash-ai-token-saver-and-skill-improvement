@@ -52,7 +52,7 @@ python install.py
 
 It copies the skill into every agent it finds on your computer. Only one: `python install.py minimax`. Away again: `python install.py --remove`.
 
-**Claude app and MiniMax as an upload:** take the ready file from [Releases](../../releases): `.skill` or `.plugin` for Claude, `minimax` zip for the MiniMax plugin. MiniMax plugins also get the nine MCP tools.
+**Claude app and MiniMax as an upload:** take the ready file from [downloads](downloads): `.skill` or `.plugin` for Claude, `minimax` zip for the MiniMax plugin. MiniMax plugins also get the nine MCP tools.
 
 **Gemini CLI:** `gemini extensions install https://github.com/kdbn121/mash-ai-token-saver-and-skill-improvement`
 
@@ -133,6 +133,7 @@ Everything is in the folder `.mash-saver` in your home folder, as text you can o
 |---|---|
 | `skills/` | the skill, the only part an agent needs |
 | `hooks/`, `.claude-plugin/`, `.minimax-plugin/`, `.codex-plugin/` | plugin files |
+| `downloads/` | ready files to upload, made by `python tools/pack.py` |
 | `demo/` | the page in the film: `python demo/server.py`, then `http://localhost:4177` |
 | `tests/` | `python -m unittest discover -s tests` and the measurement |
 

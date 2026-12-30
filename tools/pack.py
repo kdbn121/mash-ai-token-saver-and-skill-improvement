@@ -1,4 +1,4 @@
-"""Make the files for the Releases page: python tools/pack.py"""
+"""Make the files for the downloads folder: python tools/pack.py"""
 import json
 import zipfile
 from pathlib import Path
@@ -18,7 +18,7 @@ def pack(out, items):
 
 
 def main():
-    dist = ROOT / "dist"
+    dist = ROOT / "downloads"
     dist.mkdir(exist_ok=True)
     for old in dist.iterdir():
         old.unlink()
