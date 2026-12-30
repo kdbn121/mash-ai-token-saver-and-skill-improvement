@@ -71,7 +71,7 @@ def detect(text):
         try:
             json.loads(t)
             return "json"
-        except ValueError:
+        except (ValueError, RecursionError):
             pass
     lines = [l for l in t.split("\n") if l.strip()]
     n = len(lines)
@@ -80,7 +80,7 @@ def detect(text):
             for l in lines:
                 json.loads(l)
             return "jsonl"
-        except ValueError:
+        except (ValueError, RecursionError):
             pass
     head = lines[:400]
     if any(l.startswith(("diff --git ", "@@ -")) for l in head) and any(l.startswith(("+++ ", "@@ -")) for l in head):
@@ -301,7 +301,7 @@ def shrink_csv(text, room):
     def num(v):
         try:
             return float(v) if re.fullmatch(r"-?\d+(\.\d+)?", v) else v
-        except ValueError:
+        except (ValueError, RecursionError):
             return v
     data = [OrderedDict(zip(head, r)) for r in rows[1:]]
     typed = [OrderedDict((k, num(v)) for k, v in r.items()) for r in data]
