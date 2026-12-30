@@ -437,8 +437,8 @@ def shrink(text, kind="auto", room=1200, how="python saver.py get", note=True):
         kind = detect(body)
     try:
         small = KINDS[kind](body, room) if kind in KINDS else body
-    except (ValueError, KeyError, IndexError, TypeError, RecursionError):
-        small = body  # unknown shape: hand it over as it is
+    except Exception:
+        small = body  # whatever the text is: better long than lost
     if store.tokens(small) + 40 > 0.85 * before:
         return text, kind, before, before, None
     key = store.keep_full(text)
